@@ -1,0 +1,11 @@
+@model RuleResult
+<div class="d-flex justify-content-between align-items-center p-2 border-bottom">
+    <span>@Model.RuleName</span>
+    <span class="@(Model.Passed ? "text-success" : "text-danger")">
+        @(Model.Passed ? "✅ Passed" : "❌ Failed")
+    </span>
+</div>
+@if (!Model.Passed)
+{
+    <p class="text-muted small">@Model.Message</p>
+}

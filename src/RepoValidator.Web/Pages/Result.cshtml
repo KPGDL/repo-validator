@@ -1,0 +1,54 @@
+@page
+@model ResultModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Validation Results";
+    ViewData["RepoUrl"] = Model.Report?.RepoUrl;
+}
+
+@if (Model.Report is not null)
+{
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Validation Results</h2>
+        <span class="badge @(Model.Report.Status == ValidationStatus.FullPass ? "bg-success" :
+                            Model.Report.Status == ValidationStatus.PartialPass ? "bg-warning" : "bg-danger") fs-5">
+            @(Model.Report.Status == ValidationStatus.FullPass ? "FULL PASS" :
+              Model.Report.Status == ValidationStatus.PartialPass ? "PARTIAL PASS" : "FAIL")
+        </span>
+    </div>
+    @if (!string.IsNullOrEmpty(Model.Report.ErrorMessage))
+    {
+        <div class="alert alert-danger">
+            @Model.Report.ErrorMessage
+        </div>
+    }
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Rule</th>
+                <th>Status</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var result in Model.Report.Results)
+            {
+                <tr>
+                    <td>@result.RuleName</td>
+                    <td>
+                        <span class="@(result.Passed ? "text-success" : "text-danger")">
+                            @(result.Passed ? "✅" : "❌")
+                        </span>
+                    </td>
+                    <td>@result.Message</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">
+        No report available. <a href="/">Go back to Index</a>
+    </div>
+}

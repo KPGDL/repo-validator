@@ -1,0 +1,26 @@
+@page
+@model AboutModel
+@{
+    ViewData["Title"] = "About";
+}
+
+<div class="container mt-5">
+    <h1>About Repo Validator</h1>
+    <p>This tool validates GitHub repositories to ensure they meet the criteria for a sample .NET project.</p>
+    <p>It checks the following rules:</p>
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item">
+            <strong>README Sections:</strong> The README.md file must contain sections for overview, prompt, tools (or models), and insights.
+        </li>
+        <li class="list-group-item">
+            <strong>Prompt Log Exists:</strong> The repository must contain a prompt log file at .copilot/prompts/prompt-log.md.
+        </li>
+        <li class="list-group-item">
+            <strong>Minimum Pages:</strong> The repository must have at least 3 Razor pages (excluding partials).
+        </li>
+        <li class="list-group-item">
+            <strong>Multiple Layouts:</strong> The repository must have at least 2 layout files.
+        </li>
+    </ul>
+    <a href="/" class="btn btn-primary mt-3">Validate a Repository</a>
+</div>
